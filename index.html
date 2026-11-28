@@ -12,6 +12,7 @@ body { margin:0; min-height:100vh; min-height:100dvh; background:var(--bg); colo
 h1 { color:var(--accent); font-weight:normal; font-size:clamp(30px,9vw,42px); margin:4px 0 0; }
 .hero { width:min(200px,52vw); display:block; margin:0 auto; }
 #info { color:var(--soft); font-size:19px; margin:4px 0 14px; min-height:1.4em; }
+#info .ned { display:inline-block; color:var(--accent); font-size:30px; font-weight:normal; letter-spacing:1px; font-variant-numeric:tabular-nums; }
 #luker { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; }
 .luke { position:relative; aspect-ratio:1/1; border-radius:14px; background:var(--panel); display:flex; align-items:center; justify-content:center;
   font-size:30px; color:var(--soft); text-decoration:none; border:2px solid rgba(255,255,255,.15); }
@@ -40,9 +41,19 @@ h1 { color:var(--accent); font-weight:normal; font-size:clamp(30px,9vw,42px); ma
     else { a.setAttribute("aria-label", "Luke " + d + " er ikke åpen ennå"); a.innerHTML += "<i>" + icon + "</i>"; }
     g.appendChild(a);
   });
-  var info = document.getElementById("info"), m = null;
-  try { m = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo", month: "2-digit" }).format(new Date()); } catch (e) {}
-  if (info) info.textContent = (m === "11") ? "Den første luka åpner 1. desember kl. 06." : "En ny luke åpner hver morgen kl. 06.";
+  var info = document.getElementById("info"); if (!info) return;
+  function nxt() { for (var d = 1; d <= 24; d++) if (open.indexOf(d) < 0) return d; return 0; }
+  function p2(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var d = nxt();
+    if (!d) { info.innerHTML = "God jul! 🎄"; return; }
+    var ms = Date.UTC(2026, 11, d, 5, 0, 0) - Date.now();   // 06:00 norsk tid (CET)
+    if (ms <= 0) { info.innerHTML = "Luke " + d + " er like rundt hjørnet …<br><small>Last inn siden på nytt om litt.</small>"; return; }
+    var s = Math.floor(ms / 1000), dg = Math.floor(s / 86400), t = Math.floor(s / 3600) % 24, mi = Math.floor(s / 60) % 60;
+    info.innerHTML = "Luke " + d + " åpner om<br><b class='ned'>" + (dg ? dg + (dg === 1 ? " dag " : " dager ") : "") +
+      p2(t) + ":" + p2(mi) + ":" + p2(s % 60) + "</b>";
+  }
+  tick(); setInterval(tick, 1000);
 })();
 </script>
 </body></html>
