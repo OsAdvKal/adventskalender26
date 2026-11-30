@@ -53,8 +53,8 @@ h1 { color:var(--accent); font-weight:normal; font-size:clamp(30px,9vw,42px); ma
   var ex = document.getElementById("ekstra");
   (window.NK_BONUS || []).forEach(function (b) {
     var a = document.createElement("a"); a.href = "ekstra/" + b.slug + ".html";
-    a.innerHTML = "<span>🎁</span><div>Overraskelse: <b></b><small>Et ekstra spill – for begge kalenderne!</small></div>";
-    a.querySelector("b").textContent = b.title; if (ex) ex.appendChild(a);
+    a.innerHTML = "<span>🎁</span><div>Overraskelse: <b></b><small></small></div>";
+    a.querySelector("b").textContent = b.title; a.querySelector("small").textContent = b.sub || "Et ekstra spill – for begge kalenderne!"; if (ex) ex.appendChild(a);
   });
   var info = document.getElementById("info"); if (!info) return;
   function nxt() { for (var d = 1; d <= 24; d++) if (open.indexOf(d) < 0) return d; return 0; }
