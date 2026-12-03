@@ -21,6 +21,7 @@ h1 { color:var(--accent); font-weight:normal; font-size:clamp(30px,9vw,42px); ma
 .luke.aapen:active { transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.35); }
 .luke.stor { grid-column:span 2; aspect-ratio:auto; }
 .luke .ok { position:absolute; left:7px; top:4px; font-size:17px; color:#fff; }
+.luke .gave { position:absolute; right:5px; top:3px; font-size:19px; font-style:normal; filter:drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
 #ekstra a { display:flex; align-items:center; gap:12px; margin-top:14px; padding:12px 16px; border-radius:16px; background:var(--accent); color:#2a2118;
   text-decoration:none; font-size:22px; box-shadow:0 4px 0 rgba(0,0,0,.35); text-align:left; animation:pop 1.6s ease-in-out infinite alternate; }
 #ekstra a span { font-size:32px; } #ekstra a small { display:block; font-size:16px; opacity:.75; }
@@ -34,11 +35,12 @@ h1 { color:var(--accent); font-weight:normal; font-size:clamp(30px,9vw,42px); ma
 <div id="luker"></div>
 </div>
 <div id="ekstra"></div>
-<script>window.NK_DOORS = [1, 2, 3]; window.NK_ICON = "\ud83c\udf4c"; window.NK_BONUS = [{"slug": "titt", "title": "Titt-tei!", "sub": "Et ekstra spill – bli kjent med gjengen!"}];</script>
+<script>window.NK_DOORS = [1, 2, 3]; window.NK_ICON = "\ud83c\udf4c"; window.NK_BONUS = [{"slug": "titt", "day": 1, "title": "Titt-tei!", "sub": "Et ekstra spill – bli kjent med gjengen!"}]; window.NK_GIFT = [1, 4, 7, 9, 11, 14, 16, 18, 19, 21];</script>
 <script>
 (function () {
   var open = window.NK_DOORS || [], icon = window.NK_ICON || "★";
   var g = document.getElementById("luker"); if (!g) return;
+  var gift = window.NK_GIFT || [];   // owner 3 Dec: present on every door (open or closed) that brings a surprise game
   var order = [7,15,3,21,11,1,18,9,24,5,13,20,2,16,10,23,6,12,19,4,22,8,14,17];
   order.forEach(function (d) {
     var on = open.indexOf(d) >= 0, a = document.createElement(on ? "a" : "div");
@@ -46,8 +48,10 @@ h1 { color:var(--accent); font-weight:normal; font-size:clamp(30px,9vw,42px); ma
     a.innerHTML = "<span>" + d + "</span>";
     if (on) { a.href = "luke/" + (d < 10 ? "0" + d : d) + ".html"; a.setAttribute("aria-label", "Luke " + d);
       var got = null; try { got = window.localStorage.getItem("nk-kode-" + d); } catch (e) {}
-      if (got) { a.innerHTML += "<b class='ok'>✓</b>"; a.setAttribute("aria-label", "Luke " + d + ", bokstaven funnet"); } }
-    else { a.setAttribute("aria-label", "Luke " + d + " er ikke åpen ennå"); a.innerHTML += "<i>" + icon + "</i>"; }
+      if (got) { a.innerHTML += "<b class='ok'>✓</b>"; a.setAttribute("aria-label", "Luke " + d + ", bokstaven funnet"); }
+      if (gift.indexOf(d) >= 0) { a.innerHTML += "<em class='gave'>🎁</em>"; a.setAttribute("aria-label", a.getAttribute("aria-label") + ", med overraskelsesspill"); } }
+    else { a.setAttribute("aria-label", "Luke " + d + " er ikke åpen ennå" + (gift.indexOf(d) >= 0 ? ", med overraskelsesspill" : "")); a.innerHTML += "<i>" + icon + "</i>";
+      if (gift.indexOf(d) >= 0) a.innerHTML += "<em class='gave'>🎁</em>"; }
     g.appendChild(a);
   });
   var ex = document.getElementById("ekstra");
