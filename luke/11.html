@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Luke 11 – Pakketårnet</title>
+<style>@font-face { font-family: "Patrick Hand"; src: url("../fonts/PatrickHand-Regular.ttf") format("truetype"); font-display: swap; }
+:root { --bg:#1d2440; --card:#fff6e6; --ink:#2b2420; --accent:#f2b84b; --soft:#9fb3d9; --red:#c0392b; --panel:#2f3a63; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; min-height:100vh; min-height:100dvh; background:var(--bg); color:var(--ink);
+  font-family:"Patrick Hand","Chalkboard SE","Comic Sans MS",system-ui,sans-serif; }
+.wrap { max-width:480px; margin:0 auto; padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); }
+header { display:flex; align-items:center; gap:10px; color:#fdf6e3; margin-bottom:8px; }
+.dato { background:var(--red); color:#fff; border-radius:12px; padding:4px 10px; text-align:center; line-height:1; min-width:58px; }
+.dato b { display:block; font-size:28px; } .dato span { font-size:14px; }
+header h1 { font-size:24px; margin:0; font-weight:normal; line-height:1.1; flex:1; }
+.knapp { font:inherit; border:0; border-radius:14px; min-width:44px; min-height:44px; cursor:pointer; touch-action:manipulation; }
+#lyd { background:var(--panel); color:#fff; font-size:20px; }
+.scene { position:relative; border-radius:18px; overflow:hidden; background:#000; box-shadow:0 6px 24px rgba(0,0,0,.4);
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:manipulation; }
+.scene svg { display:block; width:100%; height:auto; }
+#start { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); background:var(--accent); color:var(--ink);
+  font-size:24px; padding:10px 22px; box-shadow:0 4px 0 #b9862b; }
+#start:active { transform:translateX(-50%) translateY(3px); box-shadow:0 1px 0 #b9862b; }
+#igjen { position:absolute; right:8px; bottom:8px; background:rgba(255,246,230,.78); color:var(--ink); font-size:16px; padding:2px 10px; min-height:38px; display:none; }
+.tekst { background:var(--card); border-radius:18px; padding:16px 18px; margin-top:14px; font-size:20px; line-height:1.35;
+  display:none; }
+.tekst.vis { display:block; animation:inn .8s ease-out both; }
+.visdom { background:var(--panel); color:#fdf6e3; border-radius:18px; padding:16px 18px; margin-top:12px; font-size:21px; line-height:1.35;
+  display:none; }
+.visdom.vis { display:block; animation:inn .8s .4s ease-out both; }
+@keyframes inn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+.visdom h2 { margin:0 0 6px; font-size:18px; font-weight:normal; color:var(--accent); letter-spacing:.5px; }
+.hint { color:var(--soft); text-align:center; font-size:17px; margin-top:10px; }
+a.tilbake { color:var(--soft); display:inline-block; margin-top:16px; font-size:18px; min-height:44px; line-height:44px; }
+.zz { animation:zz 2.6s ease-in-out infinite; } .zz2 { animation-delay:1.3s; }
+@keyframes zz { 0% { opacity:0; transform:translate(0,0); } 30% { opacity:1; } 100% { opacity:0; transform:translate(14px,-26px); } }
+.glow { animation:glow 3s ease-in-out infinite; } @keyframes glow { 50% { opacity:.55; } }
+.flame { transform-box:fill-box; transform-origin:50% 100%; animation:flame .5s ease-in-out infinite alternate; }
+@keyframes flame { to { transform:scale(.85,1.12) skewX(4deg); } }
+.damp { animation:damp 2.2s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 100%; }
+@keyframes damp { 0% { opacity:0; transform:translateY(4px) scaleY(.8); } 40% { opacity:.85; } 100% { opacity:0; transform:translateY(-10px) scaleY(1.1); } }
+@media (prefers-reduced-motion: reduce) { .damp, .zz,.glow,.flame,.tekst.vis,.visdom.vis { animation:none; } }
+.kode { display:flex; align-items:center; gap:10px; justify-content:center; margin-top:12px; background:var(--panel); color:#fdf6e3;
+  border-radius:18px; padding:10px 14px; font-size:20px; }
+.kode b { display:inline-flex; width:46px; height:52px; align-items:center; justify-content:center; background:#fffdf6; color:#2a2118;
+  border-radius:10px; font-size:34px; font-weight:normal; box-shadow:0 3px 0 rgba(0,0,0,.3); }
+.kode.skjult { display:none; } .kode.vis { display:flex; animation:inn .8s ease-out both; }
+.trykk { cursor:pointer; }
+.vink { transform-box:view-box; }
+.gimeg { display:block; margin:12px auto 0; padding:8px 18px; background:var(--panel); color:#fdf6e3; font-size:19px; border:2px solid rgba(255,255,255,.35); }
+/* the daily wisdom = the mother's speech bubble (owner 29 Nov) */
+.visdom.mor { background:none; padding:0; align-items:flex-end; gap:6px; }
+.visdom.mor.vis { display:flex; }
+.mor-ava { width:86px; height:auto; flex:none; }
+.visdom.mor .boble { position:relative; flex:1; background:#fffdf6; color:#2a2118; border:2.5px solid #2a2118; border-radius:18px; padding:12px 14px; margin-bottom:34px; }
+.visdom.mor .boble::before { content:""; position:absolute; left:-14px; bottom:14px; border:8px solid transparent; border-right:14px solid #2a2118; }
+.visdom.mor .boble::after { content:""; position:absolute; left:-9px; bottom:16px; border:6px solid transparent; border-right:11px solid #fffdf6; }
+.visdom.mor h2 { color:#b5543c; }
+/* only tap targets (.trykk) and speech bubbles take taps; decorations drawn on top never block them (owner 29 Nov: O d15) */
+.scene svg * { pointer-events:none; }
+.scene svg .trykk, .scene svg .trykk *, .scene svg #snakk, .scene svg #snakk * { pointer-events:all; }
+:root{--bg:#1f3b2d; --panel:#2d5240; --accent:#ffd84a; --soft:#b8dcc4; --red:#e0662b;}</style></head>
+<body><div class="wrap">
+<header><div class="dato"><b>11</b><span>desember</span></div><h1>Pakketårnet</h1>
+<button class="knapp" id="lyd" aria-label="Lyd">🔊</button></header>
+<div class="scene" id="scene"><svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tre pakker som skal flyttes mellom kjelker"><defs><linearGradient id="kveld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4f86"/><stop offset="1" stop-color="#9cc3e6"/></linearGradient></defs><rect width="400" height="600" fill="url(#kveld)"/><circle cx="300" cy="60" r="2" fill="#fff" opacity=".9"/><circle cx="350" cy="120" r="1.6" fill="#fff" opacity=".9"/><circle cx="230" cy="40" r="1.4" fill="#fff" opacity=".9"/><circle cx="380" cy="30" r="1.8" fill="#fff" opacity=".9"/><circle cx="260" cy="110" r="1.2" fill="#fff" opacity=".9"/><circle cx="330" cy="80" r="26" fill="#fff6d6" opacity=".95"/><path d="M0 380 Q120 320 230 370 Q320 400 400 350 L400 600 L0 600Z" fill="#dfeaf6"/><path d="M0 440 Q200 410 400 440 L400 600 L0 600Z" fill="#ffffff" stroke="#2a2118" stroke-width="2"/><path d="M14 600 Q30 380 28 110 L48 104 Q50 380 62 600Z" fill="#7a5230" stroke="#2a2118" stroke-width="3"/><path d="M34 120 Q20 80 0 60 M40 112 Q50 70 66 46" stroke="#7a5230" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M40 150 Q100 140 175 150" stroke="#6b4a1e" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M60 143 Q110 134 170 144" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="470" rx="16" ry="4" fill="#d6e4f2"/><ellipse cx="120" cy="560" rx="16" ry="4" fill="#d6e4f2"/><ellipse cx="300" cy="520" rx="16" ry="4" fill="#d6e4f2"/><ellipse cx="370" cy="580" rx="16" ry="4" fill="#d6e4f2"/><ellipse cx="220" cy="590" rx="16" ry="4" fill="#d6e4f2"/><g id="dov"><path d="M-120 0 L120 0" stroke="#6b4a1e" stroke-width="12" stroke-linecap="round"/><path d="M-24 -10 Q-30 20 -24 48" stroke="#9a7b5a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-20 52 l2 9 M-26 53 l0 10 M-31 50 l-3 9" stroke="#f1e4c8" stroke-width="3" stroke-linecap="round"/><path d="M24 -10 Q30 20 24 48" stroke="#9a7b5a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M20 52 l-2 9 M26 53 l0 10 M31 50 l3 9" stroke="#f1e4c8" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="-56" rx="50" ry="60" fill="#9a7b5a" stroke="#2a2118" stroke-width="3.4"/><ellipse cx="0" cy="-90" rx="38" ry="30" fill="#d9c3a0" stroke="#2a2118" stroke-width="2.6"/><path d="M-6 -96 Q-24 -106 -30 -82 Q-20 -78 -6 -90Z" fill="#4a3626"/><path d="M6 -96 Q24 -106 30 -82 Q20 -78 6 -90Z" fill="#4a3626"/><path d="M-23 -92 Q-17 -88.4 -11 -92" fill="none" stroke="#1a120c" stroke-width="3.2" stroke-linecap="round"/><path d="M11 -92 Q17 -88.4 23 -92" fill="none" stroke="#1a120c" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="0" cy="-80" rx="6" ry="4" fill="#4a3626"/><path d="M-9 -74 Q0 -65.9 9 -74" fill="none" stroke="#2a2118" stroke-width="3.2" stroke-linecap="round"/><g transform="translate(0 -22) rotate(0) scale(1.12 1.12)"><path d="M23 -20 q11 -2 10 7 q-1 7 -12 5" fill="none" stroke="#2a2118" stroke-width="3.2"/><path d="M-24 -26 C-24 -6 -12 0 0 0 C12 0 24 -6 24 -26Z" fill="#fffaf0" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/><path d="M-20 -14 Q0 -8 20 -14" stroke="#e0662b" stroke-width="4" fill="none"/><ellipse cx="0" cy="-26" rx="24" ry="5.5" fill="#6b3e1f" stroke="#2a2118" stroke-width="2.4"/><ellipse cx="-4" cy="-27" rx="9" ry="2" fill="#a8743f" opacity=".8"/><path class="damp" style="animation-delay:0.0s" d="M-9 -32 q-7 -9 0 -19 q7 -9 0 -19 q-7 -9 0 -19" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7"/><path class="damp" style="animation-delay:0.6s" d="M1 -32 q-7 -9 0 -19 q7 -9 0 -19 q-7 -9 0 -19" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7"/><path class="damp" style="animation-delay:1.2s" d="M11 -32 q-7 -9 0 -19 q7 -9 0 -19 q-7 -9 0 -19" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g><path d="M-44 -70 Q-54 -24 -25 -35" stroke="#2a2118" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M-44 -70 Q-54 -24 -25 -35" stroke="#ab8c69" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M-22 -43 l8 2 M-21 -36 l9 1 M-22 -29 l8 -1" stroke="#f1e4c8" stroke-width="3.2" stroke-linecap="round"/><path d="M44 -70 Q54 -24 25 -35" stroke="#2a2118" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M44 -70 Q54 -24 25 -35" stroke="#ab8c69" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M22 -43 l-8 2 M21 -36 l-9 1 M22 -29 l-8 -1" stroke="#f1e4c8" stroke-width="3.2" stroke-linecap="round"/></g><g id="kj0" class="trykk"><rect x="64" y="210" width="108" height="240" fill="#fff" fill-opacity=".001"/><g transform="translate(118 420) rotate(0) scale(0.9 0.9)"><rect x="-56" y="-14" width="112" height="14" rx="4" fill="#b07a4a" stroke="#2a2118" stroke-width="2.6"/><path d="M-60 12 L52 12 Q66 12 64 0" stroke="#8a8a8a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-40 0 L-40 12 M36 0 L36 12" stroke="#2a2118" stroke-width="3"/></g></g><g id="kj1" class="trykk"><rect x="174" y="210" width="108" height="240" fill="#fff" fill-opacity=".001"/><g transform="translate(228 420) rotate(0) scale(0.9 0.9)"><rect x="-56" y="-14" width="112" height="14" rx="4" fill="#b07a4a" stroke="#2a2118" stroke-width="2.6"/><path d="M-60 12 L52 12 Q66 12 64 0" stroke="#8a8a8a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-40 0 L-40 12 M36 0 L36 12" stroke="#2a2118" stroke-width="3"/></g></g><g id="kj2" class="trykk"><rect x="284" y="210" width="108" height="240" fill="#fff" fill-opacity=".001"/><g transform="translate(338 420) rotate(0) scale(0.9 0.9)"><rect x="-56" y="-14" width="112" height="14" rx="4" fill="#b07a4a" stroke="#2a2118" stroke-width="2.6"/><path d="M-60 12 L52 12 Q66 12 64 0" stroke="#8a8a8a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-40 0 L-40 12 M36 0 L36 12" stroke="#2a2118" stroke-width="3"/></g></g><g id="mark"><path d="M-10 0 L0 12 L10 0Z" fill="#ffd200" stroke="#2a2118" stroke-width="2"/></g><g id="p0"><rect x="-50.0" y="-34" width="100" height="34" rx="4" fill="#d63a3a" stroke="#2a2118" stroke-width="2.6"/><path d="M0 -34 L0 0 M-50.0 -17.0 L50.0 -17.0" stroke="#ffd93b" stroke-width="5"/><path d="M0 -34 q-12 -12 -16 -2 q4 6 16 2 q12 -12 16 -2 q-4 6 -16 2" fill="#ffd93b" stroke="#2a2118" stroke-width="1.6"/></g><g id="p1"><rect x="-40.0" y="-31" width="80" height="31" rx="4" fill="#3f6fb0" stroke="#2a2118" stroke-width="2.6"/><path d="M0 -31 L0 0 M-40.0 -15.5 L40.0 -15.5" stroke="#ffffff" stroke-width="5"/><path d="M0 -31 q-12 -12 -16 -2 q4 6 16 2 q12 -12 16 -2 q-4 6 -16 2" fill="#ffffff" stroke="#2a2118" stroke-width="1.6"/></g><g id="p2"><rect x="-30.0" y="-28" width="60" height="28" rx="4" fill="#3f9a4a" stroke="#2a2118" stroke-width="2.6"/><path d="M0 -28 L0 0 M-30.0 -14.0 L30.0 -14.0" stroke="#d63a3a" stroke-width="5"/><path d="M0 -28 q-12 -12 -16 -2 q4 6 16 2 q12 -12 16 -2 q-4 6 -16 2" fill="#d63a3a" stroke="#2a2118" stroke-width="1.6"/></g><g id="p3"><rect x="-20.0" y="-25" width="40" height="25" rx="4" fill="#8e6aa8" stroke="#2a2118" stroke-width="2.6"/><path d="M0 -25 L0 0 M-20.0 -12.5 L20.0 -12.5" stroke="#ffd93b" stroke-width="5"/><path d="M0 -25 q-12 -12 -16 -2 q4 6 16 2 q12 -12 16 -2 q-4 6 -16 2" fill="#ffd93b" stroke="#2a2118" stroke-width="1.6"/></g><g id="app"><g transform="translate(0 0) rotate(0) scale(1 1)"><path d="M-14 -20 L-16.4 -8" stroke="#2a2118" stroke-width="4.5" stroke-linecap="round"/><path d="M-28.4 0 q0 -12 12 -12 q14 0 14 12 z" fill="#5a8fd6" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/><path d="M14 -20 L16.4 -8" stroke="#2a2118" stroke-width="4.5" stroke-linecap="round"/><path d="M10.399999999999999 0 q0 -12 12 -12 q14 0 14 12 z" fill="#5a8fd6" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="-66" r="46" fill="#ff9a2e" stroke="#2a2118" stroke-width="3.4"/><path d="M25.3 -61.4 A46 46 0 0 1 -13.799999999999999 -22.3" fill="none" stroke="#d9731a" stroke-width="9" stroke-linecap="round" opacity=".7"/><ellipse cx="-19.32" cy="-91.3" rx="8.28" ry="4.6000000000000005" fill="#fff" opacity=".6"/><path d="M-6 -110 l6 -10 l6 10" fill="#5cae4a" stroke="#2a2118" stroke-width="2.6"/><circle cx="32.199999999999996" cy="-66.0" r="1.4" fill="#d9731a" opacity=".6"/><circle cx="16.438935031723815" cy="-38.31243212156829" r="1.4" fill="#d9731a" opacity=".6"/><circle cx="-15.414994721910775" cy="-37.72955717142969" r="1.4" fill="#d9731a" opacity=".6"/><circle cx="-32.178444146497526" cy="-64.82197949477148" r="1.4" fill="#d9731a" opacity=".6"/><circle cx="-17.440865697109494" cy="-93.06762279431626" r="1.4" fill="#d9731a" opacity=".6"/><circle cx="14.370415693590486" cy="-94.81546724926403" r="1.4" fill="#d9731a" opacity=".6"/><circle cx="32.11380544653795" cy="-68.35446379074067" r="1.4" fill="#d9731a" opacity=".6"/><circle cx="18.419445260263927" cy="-39.588562396110646" r="1.4" fill="#d9731a" opacity=".6"/><circle cx="-13.306596505303686" cy="-36.67808857790749" r="1.4" fill="#d9731a" opacity=".6"/><circle cx="-32.0061704431242" cy="-62.472245251483194" r="1.4" fill="#d9731a" opacity=".6"/><circle cx="-19.37336352754088" cy="-91.71989085571221" r="1.4" fill="#d9731a" opacity=".6"/><circle cx="12.224961475719716" cy="-95.78909728268329" r="1.4" fill="#d9731a" opacity=".6"/><circle cx="31.855683245844162" cy="-70.69632249110336" r="1.4" fill="#d9731a" opacity=".6"/><circle cx="20.301343323634622" cy="-41.006091557023026" r="1.4" fill="#d9731a" opacity=".6"/><ellipse cx="-15" cy="-74" rx="8.5" ry="10" fill="#fff" stroke="#2a2118" stroke-width="2.6"/><circle cx="-14.3" cy="-74.0" r="4.5" fill="#2a2118"/><circle cx="-15.875" cy="-75.8" r="1.575" fill="#fff"/><ellipse cx="15" cy="-74" rx="8.5" ry="10" fill="#fff" stroke="#2a2118" stroke-width="2.6"/><circle cx="15.7" cy="-74.0" r="4.5" fill="#2a2118"/><circle cx="14.125" cy="-75.8" r="1.575" fill="#fff"/><ellipse cx="-28" cy="-56" rx="6" ry="3.5999999999999996" fill="#f08a7a" opacity=".55"/><ellipse cx="28" cy="-56" rx="6" ry="3.5999999999999996" fill="#f08a7a" opacity=".55"/><path d="M-11 -56 Q0 -46.1 11 -56" fill="none" stroke="#2a2118" stroke-width="3.2" stroke-linecap="round"/></g></g><g id="epl"><g transform="translate(0 0) rotate(0) scale(1 1)"><path d="M-14 -20 L-16.4 -8" stroke="#2a2118" stroke-width="4.5" stroke-linecap="round"/><path d="M-28.4 0 q0 -12 12 -12 q14 0 14 12 z" fill="#5a8fd6" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/><path d="M14 -20 L16.4 -8" stroke="#2a2118" stroke-width="4.5" stroke-linecap="round"/><path d="M10.399999999999999 0 q0 -12 12 -12 q14 0 14 12 z" fill="#5a8fd6" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="-68" r="48" fill="#e0423a" stroke="#2a2118" stroke-width="3.4"/><path d="M26.400000000000002 -63.2 A48 48 0 0 1 -14.399999999999999 -22.4" fill="none" stroke="#a82a24" stroke-width="9" stroke-linecap="round" opacity=".7"/><ellipse cx="-20.16" cy="-94.4" rx="8.64" ry="4.800000000000001" fill="#fff" opacity=".6"/><path d="M0 -114 q-2 -14 4 -20" stroke="#6b4a1e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4 -128 q22 -16 34 0 q-20 12 -34 0Z" fill="#5cae4a" stroke="#2a2118" stroke-width="2.6"/><ellipse cx="-15" cy="-76" rx="8.5" ry="10" fill="#fff" stroke="#2a2118" stroke-width="2.6"/><circle cx="-14.3" cy="-76.0" r="4.5" fill="#2a2118"/><circle cx="-15.875" cy="-77.8" r="1.575" fill="#fff"/><ellipse cx="15" cy="-76" rx="8.5" ry="10" fill="#fff" stroke="#2a2118" stroke-width="2.6"/><circle cx="15.7" cy="-76.0" r="4.5" fill="#2a2118"/><circle cx="14.125" cy="-77.8" r="1.575" fill="#fff"/><ellipse cx="-28" cy="-58" rx="6" ry="3.5999999999999996" fill="#f08a7a" opacity=".55"/><ellipse cx="28" cy="-58" rx="6" ry="3.5999999999999996" fill="#f08a7a" opacity=".55"/><path d="M-11 -58 Q0 -48.1 11 -58" fill="none" stroke="#2a2118" stroke-width="3.2" stroke-linecap="round"/></g></g><g id="teller"><rect x="230" y="10" width="160" height="34" rx="12" fill="rgba(255,253,246,.92)" stroke="#2a2118" stroke-width="2"/><text id="teller-t" x="310" y="34" text-anchor="middle" font-family="Patrick Hand" font-size="20" fill="#2a2118">Flytt: 0</text></g><g id="snakk" style="display:none"></g></svg>
+<button class="knapp" id="start">Åpne luke 11</button>
+<button class="knapp" id="igjen">↻ Igjen</button></div>
+<div class="tekst">Appelsinen og eplet har pakket inn fire julegaver, men de står på feil kjelke! Hele tårnet skal over til kjelken lengst til høyre.<br><br><b>Trykk på en kjelke</b> for å løfte opp den øverste pakken, og <b>trykk på en annen kjelke</b> for å sette den ned. Men: en stor pakke kan aldri stå oppå en mindre. Det går an på femten flytt – klarer du det? Uansett får du dagens <b>hemmelige kodebokstav</b>.<br><br>Tips: I den andre kalenderen må noen huske plasseringer i dag. Kanskje du kan hjelpe med å huske?</div>
+<div class="kode skjult" id="kode" data-dag="11"><span>Hemmelig kodebokstav<br>nr. 21 av 48:</span><b>A</b></div><button class="knapp gimeg" id="gimeg" style="display:none">🔑 Gi meg bokstaven likevel</button>
+<div class="visdom mor"><svg class="mor-ava" viewBox="-128 -266 256 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mamma"><path d="M-120 0 C-120 -70 -90 -100 -50 -110 L50 -110 C90 -100 120 -70 120 0Z" fill="#f2ead8" stroke="#2a2118" stroke-width="3.4"/><path d="M-70 -96 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 20" stroke="#d8ccb2" stroke-width="5" fill="none"/><path d="M-40 -96 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 20" stroke="#d8ccb2" stroke-width="5" fill="none"/><path d="M40 -96 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 20" stroke="#d8ccb2" stroke-width="5" fill="none"/><path d="M70 -96 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 20" stroke="#d8ccb2" stroke-width="5" fill="none"/><path d="M-34 -112 Q0 -88 34 -112 L30 -100 Q0 -78 -30 -100Z" fill="#e3d8c0" stroke="#2a2118" stroke-width="2.4"/><path d="M-82 -40 C-118 -120 -100 -250 0 -258 C100 -250 118 -120 82 -40 C60 -60 56 -100 54 -130 L-54 -130 C-56 -100 -60 -60 -82 -40Z" fill="#7a4e2d" stroke="#2a2118" stroke-width="3.4" stroke-linejoin="round"/><rect x="-14" y="-132" width="28" height="26" fill="#f3d2b8" stroke="#2a2118" stroke-width="2.6"/><ellipse cx="0" cy="-176" rx="46" ry="56" fill="#f3d2b8" stroke="#2a2118" stroke-width="3.2"/><path d="M-50 -170 C-54 -226 -10 -244 22 -230 C46 -220 54 -196 50 -168 C40 -196 18 -210 -8 -206 C-30 -202 -44 -190 -50 -170Z" fill="#7a4e2d" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/><path d="M-52 -190 C-76 -150 -66 -110 -84 -60" stroke="#9a6a40" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M52 -190 C76 -150 66 -110 84 -60" stroke="#9a6a40" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-26 -176 Q-18 -186 -10 -176" fill="none" stroke="#2a2118" stroke-width="3.2" stroke-linecap="round"/><path d="M10 -176 Q18 -186 26 -176" fill="none" stroke="#2a2118" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="-28" cy="-158" rx="7" ry="4.2" fill="#f08a7a" opacity=".55"/><ellipse cx="28" cy="-158" rx="7" ry="4.2" fill="#f08a7a" opacity=".55"/><path d="M-12 -154 Q0 -143.2 12 -154" fill="none" stroke="#2a2118" stroke-width="3.2" stroke-linecap="round"/><path d="M-2 -170 q4 6 0 8" stroke="#c9a088" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div class="boble">Store oppgaver blir lettere når du deler dem opp i små steg. Ett steg av gangen holder.</div></div>
+<a class="tilbake" href="../">← Til kalenderen</a>
+</div>
+<script>/* Adventskalender runtime (copied from TMAdvKal26): sound (WebAudio, synthesised, only after a tap), tweens, timeline, petting.
+   No external files. Exposes window.NK. */
+(function () {
+  "use strict";
+  var NK = {};
+  var store = { get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} } };
+  NK.muted = store.get("nk-muted") === "1";
+  var ctx = null;
+  NK.audio = function () {
+    if (NK.muted) return null;
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch (e) { return null; }
+    }
+    if (ctx.state === "suspended" && ctx.resume) { try { ctx.resume(); } catch (e) {} }
+    return ctx;
+  };
+  NK.setMuted = function (m) { NK.muted = !!m; store.set("nk-muted", m ? "1" : "0"); };
+  function noiseBuffer(c, dur) {
+    var n = Math.max(1, Math.floor(c.sampleRate * dur)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function env(c, g, t, a, peak, rel) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + rel); }
+  NK.sfx = {
+    rustle: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime;
+      for (var k = 0; k < 7; k++) { var s = c.createBufferSource(); s.buffer = noiseBuffer(c, 0.09); var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2500 + Math.random() * 3000; f.Q.value = 0.8;
+        var g = c.createGain(); env(c, g, t + k * 0.075, 0.01, 0.35, 0.07); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t + k * 0.075); } },
+    creak: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(180, t); o.frequency.linearRampToValueAtTime(120, t + 0.35);
+      var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 900; env(c, g, t, 0.03, 0.08, 0.35); o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.45); },
+    patter: function (n) { var c = NK.audio(); if (!c) return; var t = c.currentTime; n = n || 10;
+      for (var k = 0; k < n; k++) { var o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.value = 300 + (k % 2) * 60;
+        env(c, g, t + k * 0.09, 0.005, 0.12, 0.05); o.connect(g); g.connect(c.destination); o.start(t + k * 0.09); o.stop(t + k * 0.09 + 0.08); } },
+    mrrp: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = "triangle"; o.frequency.setValueAtTime(420, t); o.frequency.linearRampToValueAtTime(700, t + 0.12); o.frequency.linearRampToValueAtTime(560, t + 0.25);
+      env(c, g, t, 0.02, 0.25, 0.25); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.3); },
+    crunch: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime;
+      for (var k = 0; k < 4; k++) { var s = c.createBufferSource(); s.buffer = noiseBuffer(c, 0.05); var f = c.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 1200;
+        var g = c.createGain(); env(c, g, t + k * 0.14, 0.004, 0.4, 0.04); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t + k * 0.14); } },
+    purr: function (dur) { var c = NK.audio(); if (!c) return; dur = dur || 1.6; var t = c.currentTime, s = c.createBufferSource(); s.buffer = noiseBuffer(c, dur);
+      var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 220; var g = c.createGain(); g.gain.value = 0;
+      var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 26; lg.gain.value = 0.5; lfo.connect(lg); lg.connect(g.gain);
+      var m = c.createGain(); env(c, m, t, 0.2, 0.9, dur - 0.2); s.connect(f); f.connect(g); g.connect(m); m.connect(c.destination); s.start(t); lfo.start(t); lfo.stop(t + dur); },
+    beep: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime;
+      var rum = c.createBufferSource(); rum.buffer = noiseBuffer(c, 2.6); var rf = c.createBiquadFilter(); rf.type = "lowpass"; rf.frequency.value = 120;
+      var rg = c.createGain(); env(c, rg, t, 0.3, 0.9, 2.2); rum.connect(rf); rf.connect(rg); rg.connect(c.destination); rum.start(t);
+      for (var k = 0; k < 4; k++) { var o = c.createOscillator(), g = c.createGain(); o.type = "square"; o.frequency.value = 1050;
+        env(c, g, t + 0.2 + k * 0.6, 0.01, 0.12, 0.28); o.connect(g); g.connect(c.destination); o.start(t + 0.2 + k * 0.6); o.stop(t + 0.55 + k * 0.6); } },
+    bins: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime;
+      [0, 0.35, 0.5, 0.95, 1.3].forEach(function (d, k) { var s = c.createBufferSource(); s.buffer = noiseBuffer(c, 0.25);
+        var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 300 + k * 140; f.Q.value = 4; var g = c.createGain(); env(c, g, t + d, 0.005, 0.6, 0.2);
+        s.connect(f); f.connect(g); g.connect(c.destination); s.start(t + d);
+        var o = c.createOscillator(), og = c.createGain(); o.type = "triangle"; o.frequency.value = 180 + k * 40; env(c, og, t + d, 0.005, 0.15, 0.18);
+        o.connect(og); og.connect(c.destination); o.start(t + d); o.stop(t + d + 0.25); }); },
+    angry: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(320, t); o.frequency.linearRampToValueAtTime(240, t + 0.35);
+      var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 1400; env(c, g, t, 0.02, 0.18, 0.35); o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.42); },
+    ding: function (ok) { var c = NK.audio(); if (!c) return; var t = c.currentTime; (ok ? [660, 880] : [330, 247]).forEach(function (fq, k) {
+      var o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = fq; env(c, g, t + k * 0.12, 0.01, 0.2, 0.25); o.connect(g); g.connect(c.destination); o.start(t + k * 0.12); o.stop(t + k * 0.12 + 0.3); }); },
+    rumble: function (dur) { var c = NK.audio(); if (!c) return; dur = dur || 3; var t = c.currentTime, s = c.createBufferSource(); s.buffer = noiseBuffer(c, dur);
+      var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(90, t); f.frequency.linearRampToValueAtTime(420, t + dur * 0.6);
+      var g = c.createGain(); env(c, g, t, 0.4, 0.9, dur - 0.4); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); },
+    tick: function (hi) { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = "sine"; o.frequency.value = hi ? 1320 : 880; env(c, g, t, 0.005, 0.18, 0.15); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.2); },
+    skid: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, s = c.createBufferSource(); s.buffer = noiseBuffer(c, 0.4);
+      var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.setValueAtTime(3000, t); f.frequency.linearRampToValueAtTime(1200, t + 0.35); f.Q.value = 3;
+      var g = c.createGain(); env(c, g, t, 0.01, 0.3, 0.35); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); }
+  };
+  /* tweens: time based (Low Power Mode safe) */
+  NK.ease = { lin: function (x) { return x; }, out: function (x) { return 1 - Math.pow(1 - x, 3); },
+              inout: function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; },
+              back: function (x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); } };
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+  var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  NK.tween = function (ms, fn, ease, done) {
+    var t0 = now(); ease = ease || NK.ease.inout;
+    (function step() { var x = Math.min(1, (now() - t0) / ms); fn(ease(x), x); if (x < 1) raf(step); else if (done) done(); })();
+  };
+  NK.wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  NK.tw = function (ms, fn, ease) { return new Promise(function (r) { NK.tween(ms, fn, ease, r); }); };
+  NK.$ = function (id) { return document.getElementById(id); };
+  NK.show = function (id, on) { var e = NK.$(id); if (e) e.style.display = on ? "" : "none"; };
+  NK.place = function (id, x, y, s, rot, flip) { var e = NK.$(id); if (!e) return;
+    e.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + (rot || 0).toFixed(2) + ") scale(" + ((flip ? -1 : 1) * s).toFixed(3) + " " + s.toFixed(3) + ")"); };
+  /* games: no page scrolling while playing, also when swiping outside the picture (owner 29 Nov) */
+  NK._noScroll = function (ev) { if (ev.cancelable) ev.preventDefault(); };
+  NK.lockScroll = function (on) { var de = document.documentElement, b = document.body;
+    if (de && de.style) { de.style.overflow = on ? "hidden" : ""; de.style.overscrollBehavior = on ? "none" : ""; }
+    if (b && b.style) { b.style.overflow = on ? "hidden" : ""; b.style.touchAction = on ? "none" : ""; }
+    if (!document.addEventListener) return;
+    if (on && !NK._locked) { document.addEventListener("touchmove", NK._noScroll, { passive: false }); NK._locked = true;
+      var sc = NK.$("scene"); if (sc && sc.scrollIntoView) try { sc.scrollIntoView({ block: "center" }); } catch (e) {} }
+    else if (!on && NK._locked) { document.removeEventListener("touchmove", NK._noScroll, { passive: false }); NK._locked = false; } };
+  NK.reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  /* mute button */
+  NK.initMute = function () { var b = NK.$("lyd"); if (!b) return;
+    function draw() { b.textContent = NK.muted ? "🔇" : "🔊"; b.setAttribute("aria-label", NK.muted ? "Slå på lyd" : "Slå av lyd"); }
+    draw(); b.addEventListener("click", function () { NK.setMuted(!NK.muted); draw(); if (!NK.muted) NK.sfx.mrrp(); }); };
+
+  /* OsAsAdvKal26 extra sounds */
+  NK.sfx.pop = function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(300, t); o.frequency.exponentialRampToValueAtTime(900, t + 0.08); env(c, g, t, 0.005, 0.3, 0.1); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.15); };
+  NK.sfx.boing = function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(520, t + 0.18); o.frequency.exponentialRampToValueAtTime(240, t + 0.45);
+    env(c, g, t, 0.01, 0.3, 0.45); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.5); };
+  NK.sfx.baa = function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(330, t); o.frequency.linearRampToValueAtTime(300, t + 0.6);
+    var l = c.createOscillator(), lg = c.createGain(); l.frequency.value = 18; lg.gain.value = 25; l.connect(lg); lg.connect(o.frequency);
+    f.type = "bandpass"; f.frequency.value = 1100; f.Q.value = 2; env(c, g, t, 0.05, 0.25, 0.55); o.connect(f); f.connect(g); g.connect(c.destination);
+    o.start(t); l.start(t); o.stop(t + 0.7); l.stop(t + 0.7); };
+  NK.sfx.ring = function () { var c = NK.audio(); if (!c) return; var t = c.currentTime;
+    for (var k = 0; k < 10; k++) { var o = c.createOscillator(), g = c.createGain(); o.type = "square"; o.frequency.value = k % 2 ? 1400 : 1700;
+      env(c, g, t + k * 0.07, 0.003, 0.06, 0.05); o.connect(g); g.connect(c.destination); o.start(t + k * 0.07); o.stop(t + k * 0.07 + 0.07); } };
+  NK.sfx.whistle = function (n) { var c = NK.audio(); if (!c) return; var t = c.currentTime; n = n || 1;
+    for (var k = 0; k < n; k++) { var o = c.createOscillator(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+      o.type = "sine"; o.frequency.value = 2600; l.frequency.value = 40; lg.gain.value = 120; l.connect(lg); lg.connect(o.frequency);
+      var d = k * 0.45, len = (k === n - 1) ? 0.7 : 0.25; env(c, g, t + d, 0.01, 0.2, len); o.connect(g); g.connect(c.destination);
+      o.start(t + d); l.start(t + d); o.stop(t + d + len + 0.05); l.stop(t + d + len + 0.05); } };
+  NK.sfx.kick = function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(50, t + 0.12); env(c, g, t, 0.002, 0.8, 0.14); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.2); };
+  NK.sfx.crowd = function (dur) { var c = NK.audio(); if (!c) return; dur = dur || 2.2; var t = c.currentTime, s = c.createBufferSource(); s.buffer = noiseBuffer(c, dur);
+    var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 900; f.Q.value = 0.6; var g = c.createGain(); env(c, g, t, 0.25, 0.5, dur - 0.25);
+    s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); };
+  NK.sfx.post = function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = "triangle"; o.frequency.value = 520; env(c, g, t, 0.002, 0.5, 0.35); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.4); };
+  /* one clear musical note (memory/singing games); f in Hz */
+  NK.sfx.note = function (f, dur) { var c = NK.audio(); if (!c) return; dur = dur || 0.4; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = "triangle"; o.frequency.value = f; env(c, g, t, 0.01, 0.45, dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05); };
+  /* speech bubble with manual line breaks ("|"); el = <g> holding <rect> and <text> */
+  NK.say = function (id, x, y, text, w) { var gEl = NK.$(id); if (!gEl) return; var ns = "http://www.w3.org/2000/svg";
+    var lines = String(text).split("|"); w = w || 220; var h = 16 + lines.length * 24;
+    var bx = Math.max(6, Math.min(394 - w, x - w / 2)), by = y - h - 14;
+    var tail = "M" + (x - 10) + " " + (by + h - 2) + " L" + x + " " + (y - 2) + " L" + (x + 12) + " " + (by + h - 2) + "Z";
+    var o = '<rect x="' + bx + '" y="' + by + '" width="' + w + '" height="' + h + '" rx="16" fill="#fffdf6" stroke="#2a2118" stroke-width="2.6"/>' +
+            '<path d="' + tail + '" fill="#fffdf6" stroke="#2a2118" stroke-width="2.6" stroke-linejoin="round"/>' +
+            '<rect x="' + (x - 9) + '" y="' + (by + h - 5) + '" width="20" height="6" fill="#fffdf6"/>';
+    for (var i = 0; i < lines.length; i++) o += '<text x="' + (bx + w / 2) + '" y="' + (by + 30 + i * 24) + '" text-anchor="middle" font-family="Patrick Hand" font-size="20" fill="#2a2118">' +
+      lines[i].replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</text>';
+    o += '<text x="' + (bx + w - 14) + '" y="' + (by + h - 8) + '" text-anchor="middle" font-size="13" fill="#b9a98c">▸</text>';
+    gEl.innerHTML = o; gEl.style.display = ""; gEl.style.cursor = "pointer";
+    var old = NK._said[id]; if (old) old.waiters.forEach(function (f) { f(); });
+    NK._said[id] = { t: Date.now(), d: NK.readMs(text), waiters: [] };
+    if (!gEl._nkTap && gEl.addEventListener) {            /* tap the bubble -> skip to the next (owner 29 Nov) */
+      gEl._nkTap = true;
+      gEl.addEventListener("click", function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); var s = NK._said[id]; if (s) { s.d = 0; var w = s.waiters; s.waiters = []; w.forEach(function (f) { f(); }); } });
+    } };
+  /* how long a bubble must stay up so a 12-year-old can read it comfortably (owner: never too quick) */
+  NK._said = {};
+  NK.readMs = function (text) { var n = String(text).replace(/\|/g, " ").length; return Math.max(2200, 900 + 66 * n); };
+  /* wait until the current bubble on id has been visible long enough (+extra ms) */
+  NK.read = function (id, extra) {
+    var s = NK._said[id], left = s ? s.t + s.d - Date.now() : 0, ms = Math.max(0, left + (extra || 0));
+    return new Promise(function (res) { var done = false; function fin() { if (!done) { done = true; res(); } } setTimeout(fin, ms); if (s) s.waiters.push(fin); });
+  };
+  /* tap anywhere in the picture (instead of a big action button). Buttons, inputs, .trykk targets and bubbles are ignored. */
+  NK.onTap = function (fn) { var sc = NK.$("scene"); if (!sc || !sc.addEventListener) return;
+    sc.addEventListener("click", function (ev) { var t = ev && ev.target; if (t && t.closest && t.closest("button,input,.trykk,#snakk")) return; fn(ev); }); };
+  NK.hush = function (id) { var gEl = NK.$(id); if (gEl) { gEl.innerHTML = ""; gEl.style.display = "none"; } };
+  /* secret code letter: once found, the door remembers it on this device (index shows ✓).
+     NK.kode() reveals + remembers; NK.kodeReset() on replay hides it only if never found; NK.miss() counts failed
+     tries and after 3 offers the "give me the letter anyway" button (owner-approved 2026-11-28). */
+  var misses = 0;
+  function kodeEl() { return NK.$("kode"); }
+  function kodeKey() { var k = kodeEl(); return k ? "nk-kode-" + k.getAttribute("data-dag") : null; }
+  NK.kodeFound = function () { var key = kodeKey(); return !!(key && store.get(key)); };
+  NK.kode = function () { var k = kodeEl(); if (!k) return; k.classList.remove("skjult"); k.classList.add("vis");
+    store.set(kodeKey(), "1"); var b = NK.$("gimeg"); if (b) b.style.display = "none";
+    NK.igjenWhenQuiet(); };
+  /* replay button only once the scene is done (owner 28 Nov): kode() usually comes mid-finale, so wait until no
+     speech bubble has been unread for 2.5 s (layout sweep 29 Nov: it covered details while the last jokes ran) */
+  var quietTimer = null;
+  NK.igjenWhenQuiet = function () { if (quietTimer) return; var t0 = Date.now();
+    var tick = function () { var now = Date.now(), busy = now < t0 + 2500;   /* covers a short tween before the next bubble */
+      for (var id in NK._said) { var s = NK._said[id], g = NK.$(id);
+        if (g && g.style.display !== "none" && now < s.t + s.d + 2500) busy = true; }
+      if (busy) { quietTimer = setTimeout(tick, 400); return; }
+      quietTimer = null; var ig = NK.$("igjen"); if (ig) ig.style.display = "block"; };
+    quietTimer = setTimeout(tick, 400); };
+  NK.igjenCancel = function () { if (quietTimer) { clearTimeout(quietTimer); quietTimer = null; } var ig = NK.$("igjen"); if (ig) ig.style.display = "none"; };
+  NK.kodeReset = function () { misses = 0; if (quietTimer) { clearTimeout(quietTimer); quietTimer = null; } var b = NK.$("gimeg"); if (b) b.style.display = "none";
+    var k = kodeEl(); if (k && !NK.kodeFound()) { k.classList.remove("vis"); k.classList.add("skjult"); } };
+  NK.miss = function () { misses++; var b = NK.$("gimeg"); if (b && misses >= 3 && !NK.kodeFound()) b.style.display = "block"; };
+  window.addEventListener("DOMContentLoaded", function () {
+    var k = kodeEl(); if (k && NK.kodeFound()) { k.classList.remove("skjult"); k.classList.add("vis"); }
+    var b = NK.$("gimeg"); if (b) b.addEventListener("click", function () { NK.audio(); if (NK.sfx.ring) NK.sfx.ring(); NK.kode(); });
+  });
+  window.NK = NK;
+})();
+</script>
+<script>
+(function () {
+  var NK = window.NK, busy = false, ready = false, st = [[0, 1, 2, 3], [], []], held = -1, from = -1, moves = 0;
+  var SX = [118, 228, 338], H = [34, 31, 28, 25], JOKE = "Hva sa den store pakken|til den lille? «Du er|kanskje liten, men du er søt!»";
+  function count() { var t = NK.$("teller-t"); if (t) t.textContent = "Flytt: " + moves; }
+  function draw() {
+    for (var s = 0; s < 3; s++) { var y = 406; st[s].forEach(function (p) { if (p !== held) NK.place("p" + p, SX[s], y, 1, 0); y -= H[p]; }); }
+    if (held >= 0) NK.place("p" + held, SX[from], 250, 1, 0);
+    NK.show("mark", held >= 0); if (held >= 0) NK.place("mark", SX[from], 200, 1, 0);
+  }
+  function reset() {
+    st = [[0, 1, 2, 3], [], []]; held = -1; from = -1; moves = 0; ready = false; count(); draw();
+    NK.place("app", 98, 590, .4, 0); NK.place("epl", 272, 592, .4, 0); NK.place("dov", 110, 150, .42, 0);
+    NK.hush("snakk"); NK.kodeReset();
+  }
+  async function tapS(s) {
+    if (!ready || busy) return;
+    if (held < 0) {
+      if (!st[s].length) { NK.sfx.boing(); return; }
+      held = st[s][st[s].length - 1]; from = s; NK.sfx.pop(); draw(); return;
+    }
+    if (s === from) { held = -1; from = -1; draw(); return; }
+    var top = st[s].length ? st[s][st[s].length - 1] : -1;
+    if (top > held) { NK.sfx.boing(); NK.say("snakk", 98, 546, "Oi! Stor pakke kan|ikke stå på en liten.", 200); return; }
+    NK.hush("snakk");
+    st[from].pop(); st[s].push(held); var p = held; held = -1; from = -1; moves++; count(); NK.sfx.ding(true); draw();
+    if (st[2].length === 4) finish();
+  }
+  async function finish() {
+    ready = false; NK.sfx.ring(); NK.kode();
+    NK.say("snakk", 272, 546, moves <= 15 ? "Femten flytt – helt perfekt!|Kodebokstaven ligger under bildet." : "Hele tårnet er flyttet!|Kodebokstaven ligger under bildet.", 280);
+    await NK.read("snakk", 300);
+    NK.say("snakk", 98, 546, JOKE, 250);
+    await NK.read("snakk", 400);
+    NK.show("teller", false);
+    NK.say("snakk", 150, 96, "Kan … noen … pakke … inn …|en … ny … kaffekopp … til … meg?", 270);
+  }
+  async function play() {
+    if (busy) return; busy = true; reset();
+    var b = NK.$("start"); if (b) b.style.display = "none";
+    var ig = NK.$("igjen"); if (ig) ig.style.display = "none";
+    NK.audio(); NK.sfx.pop();
+    NK.say("snakk", 98, 546, "Feil kjelke! Hele tårnet|skal helt til høyre.", 220);
+    await NK.read("snakk");
+    NK.say("snakk", 272, 546, "Men aldri stor pakke|oppå en liten!", 200);
+    await NK.read("snakk"); NK.hush("snakk");
+    var t = document.querySelectorAll(".tekst,.visdom"); for (var i = 0; i < t.length; i++) t[i].classList.add("vis");
+    busy = false; ready = true;
+  }
+  window.addEventListener("DOMContentLoaded", function () {
+    NK.initMute(); reset();
+    var b = NK.$("start"); if (b) b.addEventListener("click", play);
+    var ig = NK.$("igjen"); if (ig) ig.addEventListener("click", function () { busy = false; play(); });
+    [0, 1, 2].forEach(function (s) { var e = NK.$("kj" + s); if (e) e.addEventListener("click", function () { tapS(s); }); });
+  });
+})();
+</script>
+</body></html>
