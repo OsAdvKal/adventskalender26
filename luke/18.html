@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex, nofollow">
+<title>Luke 18 – Kanarifuglens flytur</title>
+<style>@font-face { font-family: "Patrick Hand"; src: url("../fonts/PatrickHand-Regular.ttf") format("truetype"); font-display: swap; }
+:root { --bg:#1d2440; --card:#fff6e6; --ink:#2b2420; --accent:#f2b84b; --soft:#9fb3d9; --red:#c0392b; --panel:#2f3a63; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; min-height:100vh; min-height:100dvh; background:var(--bg); color:var(--ink);
+  font-family:"Patrick Hand","Chalkboard SE","Comic Sans MS",system-ui,sans-serif; }
+.wrap { max-width:480px; margin:0 auto; padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); }
+header { display:flex; align-items:center; gap:10px; color:#fdf6e3; margin-bottom:8px; }
+.dato { background:var(--red); color:#fff; border-radius:12px; padding:4px 10px; text-align:center; line-height:1; min-width:58px; }
+.dato b { display:block; font-size:28px; } .dato span { font-size:14px; }
+header h1 { font-size:24px; margin:0; font-weight:normal; line-height:1.1; flex:1; }
+.knapp { font:inherit; border:0; border-radius:14px; min-width:44px; min-height:44px; cursor:pointer; touch-action:manipulation; }
+#lyd { background:var(--panel); color:#fff; font-size:20px; }
+.scene { position:relative; border-radius:18px; overflow:hidden; background:#000; box-shadow:0 6px 24px rgba(0,0,0,.4);
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:manipulation; }
+.scene svg { display:block; width:100%; height:auto; }
+#start { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); background:var(--accent); color:var(--ink);
+  font-size:24px; padding:10px 22px; box-shadow:0 4px 0 #b9862b; }
+#start:active { transform:translateX(-50%) translateY(3px); box-shadow:0 1px 0 #b9862b; }
+#igjen { position:absolute; right:8px; bottom:8px; background:rgba(255,246,230,.78); color:var(--ink); font-size:16px; padding:2px 10px; min-height:38px; display:none; }
+.tekst { background:var(--card); border-radius:18px; padding:16px 18px; margin-top:14px; font-size:20px; line-height:1.35;
+  display:none; }
+.tekst.vis { display:block; animation:inn .8s ease-out both; }
+.visdom { background:var(--panel); color:#fdf6e3; border-radius:18px; padding:16px 18px; margin-top:12px; font-size:21px; line-height:1.35;
+  display:none; }
+.visdom.vis { display:block; animation:inn .8s .4s ease-out both; }
+@keyframes inn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+.visdom h2 { margin:0 0 6px; font-size:18px; font-weight:normal; color:var(--accent); letter-spacing:.5px; }
+.hint { color:var(--soft); text-align:center; font-size:17px; margin-top:10px; }
+a.tilbake { color:var(--soft); display:inline-block; margin-top:16px; font-size:18px; min-height:44px; line-height:44px; }
+.zz { animation:zz 2.6s ease-in-out infinite; } .zz2 { animation-delay:1.3s; }
+@keyframes zz { 0% { opacity:0; transform:translate(0,0); } 30% { opacity:1; } 100% { opacity:0; transform:translate(14px,-26px); } }
+.glow { animation:glow 3s ease-in-out infinite; } @keyframes glow { 50% { opacity:.55; } }
+.flame { transform-box:fill-box; transform-origin:50% 100%; animation:flame .5s ease-in-out infinite alternate; }
+@keyframes flame { to { transform:scale(.85,1.12) skewX(4deg); } }
+.damp { animation:damp 2.2s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 100%; }
+@keyframes damp { 0% { opacity:0; transform:translateY(4px) scaleY(.8); } 40% { opacity:.85; } 100% { opacity:0; transform:translateY(-10px) scaleY(1.1); } }
+@media (prefers-reduced-motion: reduce) { .damp, .zz,.glow,.flame,.tekst.vis,.visdom.vis { animation:none; } }
+.kode { display:flex; align-items:center; gap:10px; justify-content:center; margin-top:12px; background:var(--panel); color:#fdf6e3;
+  border-radius:18px; padding:10px 14px; font-size:20px; }
+.kode b { display:inline-flex; width:46px; height:52px; align-items:center; justify-content:center; background:#fffdf6; color:#2a2118;
+  border-radius:10px; font-size:34px; font-weight:normal; box-shadow:0 3px 0 rgba(0,0,0,.3); }
+.kode.skjult { display:none; } .kode.vis { display:flex; animation:inn .8s ease-out both; }
+.trykk { cursor:pointer; }
+.vink { transform-box:view-box; }
+.gimeg { display:block; margin:12px auto 0; padding:8px 18px; background:var(--panel); color:#fdf6e3; font-size:19px; border:2px solid rgba(255,255,255,.35); }
+/* the daily wisdom = the mother's speech bubble (owner 29 Nov) */
+.visdom.mor { background:none; padding:0; align-items:flex-end; gap:6px; }
+.visdom.mor.vis { display:flex; }
+.mor-ava { width:86px; height:auto; flex:none; }
+.visdom.mor .boble { position:relative; flex:1; background:#fffdf6; color:#2a2118; border:2.5px solid #2a2118; border-radius:18px; padding:12px 14px; margin-bottom:34px; }
+.visdom.mor .boble::before { content:""; position:absolute; left:-14px; bottom:14px; border:8px solid transparent; border-right:14px solid #2a2118; }
+.visdom.mor .boble::after { content:""; position:absolute; left:-9px; bottom:16px; border:6px solid transparent; border-right:11px solid #fffdf6; }
+.visdom.mor h2 { color:#b5543c; }
+/* only tap targets (.trykk) and speech bubbles take taps; decorations drawn on top never block them (owner 29 Nov: O d15) */
+.scene svg * { pointer-events:none; }
+.scene svg .trykk, .scene svg .trykk *, .scene svg #snakk, .scene svg #snakk * { pointer-events:all; }
+:root{--bg:#1f3b2d; --panel:#2d5240; --accent:#ffd84a; --soft:#b8dcc4; --red:#e0662b;}</style></head>
+<body><div class="wrap">
+<header><div class="dato"><b>18</b><span>desember</span></div><h1>Kanarifuglens flytur</h1>
+<button class="knapp" id="lyd" aria-label="Lyd">🔊</button></header>
+<div class="scene" id="scene"><svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kanarifuglen flyr gjennom skogen"><rect width="400" height="600" fill="#8fb8e0"/><path d="M0 560 Q200 540 400 560 L400 600 L0 600Z" fill="#fff"/><g id="skog"><g transform="translate(500 0)"><rect x="-14" y="374.0" width="28" height="186.0" fill="#7a5230"/><rect x="-5" y="0" width="10" height="226.0" fill="#7a5230"/><path d="M0 360.0 L34 400.0 L-34 400.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 400.0 L34 440.0 L-34 440.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 440.0 L34 480.0 L-34 480.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 480.0 L34 520.0 L-34 520.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 520.0 L34 560.0 L-34 560.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 368.0 L-30 400.0 L30 400.0Z" fill="#fff" opacity=".85"/><path d="M0 186.0 L34 226.0 L-34 226.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 146.0 L34 186.0 L-34 186.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 106.0 L34 146.0 L-34 146.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 66.0 L34 106.0 L-34 106.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 26.0 L34 66.0 L-34 66.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 -14.0 L34 26.0 L-34 26.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/></g><g transform="translate(730 0)"><rect x="-14" y="304.0" width="28" height="256.0" fill="#7a5230"/><rect x="-5" y="0" width="10" height="156.0" fill="#7a5230"/><path d="M0 290.0 L34 330.0 L-34 330.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 330.0 L34 370.0 L-34 370.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 370.0 L34 410.0 L-34 410.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 410.0 L34 450.0 L-34 450.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 450.0 L34 490.0 L-34 490.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 490.0 L34 530.0 L-34 530.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 530.0 L34 570.0 L-34 570.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 298.0 L-30 330.0 L30 330.0Z" fill="#fff" opacity=".85"/><path d="M0 116.0 L34 156.0 L-34 156.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 76.0 L34 116.0 L-34 116.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 36.0 L34 76.0 L-34 76.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 -4.0 L34 36.0 L-34 36.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/></g><g transform="translate(960 0)"><rect x="-14" y="414.0" width="28" height="146.0" fill="#7a5230"/><rect x="-5" y="0" width="10" height="266.0" fill="#7a5230"/><path d="M0 400.0 L34 440.0 L-34 440.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 440.0 L34 480.0 L-34 480.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 480.0 L34 520.0 L-34 520.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 520.0 L34 560.0 L-34 560.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 408.0 L-30 440.0 L30 440.0Z" fill="#fff" opacity=".85"/><path d="M0 226.0 L34 266.0 L-34 266.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 186.0 L34 226.0 L-34 226.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 146.0 L34 186.0 L-34 186.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 106.0 L34 146.0 L-34 146.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 66.0 L34 106.0 L-34 106.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 26.0 L34 66.0 L-34 66.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 -14.0 L34 26.0 L-34 26.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/></g><g transform="translate(1190 0)"><rect x="-14" y="284.0" width="28" height="276.0" fill="#7a5230"/><rect x="-5" y="0" width="10" height="136.0" fill="#7a5230"/><path d="M0 270.0 L34 310.0 L-34 310.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 310.0 L34 350.0 L-34 350.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 350.0 L34 390.0 L-34 390.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 390.0 L34 430.0 L-34 430.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 430.0 L34 470.0 L-34 470.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 470.0 L34 510.0 L-34 510.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 510.0 L34 550.0 L-34 550.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 278.0 L-30 310.0 L30 310.0Z" fill="#fff" opacity=".85"/><path d="M0 96.0 L34 136.0 L-34 136.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 56.0 L34 96.0 L-34 96.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 16.0 L34 56.0 L-34 56.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 -24.0 L34 16.0 L-34 16.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/></g><g transform="translate(1420 0)"><rect x="-14" y="404.0" width="28" height="156.0" fill="#7a5230"/><rect x="-5" y="0" width="10" height="256.0" fill="#7a5230"/><path d="M0 390.0 L34 430.0 L-34 430.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 430.0 L34 470.0 L-34 470.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 470.0 L34 510.0 L-34 510.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 510.0 L34 550.0 L-34 550.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 398.0 L-30 430.0 L30 430.0Z" fill="#fff" opacity=".85"/><path d="M0 216.0 L34 256.0 L-34 256.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 176.0 L34 216.0 L-34 216.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 136.0 L34 176.0 L-34 176.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 96.0 L34 136.0 L-34 136.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 56.0 L34 96.0 L-34 96.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 16.0 L34 56.0 L-34 56.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 -24.0 L34 16.0 L-34 16.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/></g><g transform="translate(1650 0)"><rect x="-14" y="334.0" width="28" height="226.0" fill="#7a5230"/><rect x="-5" y="0" width="10" height="186.0" fill="#7a5230"/><path d="M0 320.0 L34 360.0 L-34 360.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 360.0 L34 400.0 L-34 400.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 400.0 L34 440.0 L-34 440.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 440.0 L34 480.0 L-34 480.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 480.0 L34 520.0 L-34 520.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 520.0 L34 560.0 L-34 560.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 328.0 L-30 360.0 L30 360.0Z" fill="#fff" opacity=".85"/><path d="M0 146.0 L34 186.0 L-34 186.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 106.0 L34 146.0 L-34 146.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 66.0 L34 106.0 L-34 106.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 26.0 L34 66.0 L-34 66.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 -14.0 L34 26.0 L-34 26.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/></g><g transform="translate(1880 0)"><rect x="-14" y="264.0" width="28" height="296.0" fill="#7a5230"/><rect x="-5" y="0" width="10" height="116.0" fill="#7a5230"/><path d="M0 250.0 L34 290.0 L-34 290.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 290.0 L34 330.0 L-34 330.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 330.0 L34 370.0 L-34 370.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 370.0 L34 410.0 L-34 410.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 410.0 L34 450.0 L-34 450.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 450.0 L34 490.0 L-34 490.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 490.0 L34 530.0 L-34 530.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 530.0 L34 570.0 L-34 570.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 258.0 L-30 290.0 L30 290.0Z" fill="#fff" opacity=".85"/><path d="M0 76.0 L34 116.0 L-34 116.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 36.0 L34 76.0 L-34 76.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 -4.0 L34 36.0 L-34 36.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/></g><g transform="translate(2110 0)"><rect x="-14" y="394.0" width="28" height="166.0" fill="#7a5230"/><rect x="-5" y="0" width="10" height="246.0" fill="#7a5230"/><path d="M0 380.0 L34 420.0 L-34 420.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 420.0 L34 460.0 L-34 460.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 460.0 L34 500.0 L-34 500.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 500.0 L34 540.0 L-34 540.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 540.0 L34 580.0 L-34 580.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 388.0 L-30 420.0 L30 420.0Z" fill="#fff" opacity=".85"/><path d="M0 206.0 L34 246.0 L-34 246.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 166.0 L34 206.0 L-34 206.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 126.0 L34 166.0 L-34 166.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 86.0 L34 126.0 L-34 126.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 46.0 L34 86.0 L-34 86.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 6.0 L34 46.0 L-34 46.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 -34.0 L34 6.0 L-34 6.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/></g><g transform="translate(2340 0)"><rect x="-14" y="314.0" width="28" height="246.0" fill="#7a5230"/><rect x="-5" y="0" width="10" height="166.0" fill="#7a5230"/><path d="M0 300.0 L34 340.0 L-34 340.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 340.0 L34 380.0 L-34 380.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 380.0 L34 420.0 L-34 420.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 420.0 L34 460.0 L-34 460.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 460.0 L34 500.0 L-34 500.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 500.0 L34 540.0 L-34 540.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 540.0 L34 580.0 L-34 580.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 308.0 L-30 340.0 L30 340.0Z" fill="#fff" opacity=".85"/><path d="M0 126.0 L34 166.0 L-34 166.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 86.0 L34 126.0 L-34 126.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 46.0 L34 86.0 L-34 86.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 6.0 L34 46.0 L-34 46.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 -34.0 L34 6.0 L-34 6.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/></g><g transform="translate(2570 0)"><rect x="-14" y="374.0" width="28" height="186.0" fill="#7a5230"/><rect x="-5" y="0" width="10" height="226.0" fill="#7a5230"/><path d="M0 360.0 L34 400.0 L-34 400.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 400.0 L34 440.0 L-34 440.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 440.0 L34 480.0 L-34 480.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 480.0 L34 520.0 L-34 520.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 520.0 L34 560.0 L-34 560.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 368.0 L-30 400.0 L30 400.0Z" fill="#fff" opacity=".85"/><path d="M0 186.0 L34 226.0 L-34 226.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 146.0 L34 186.0 L-34 186.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 106.0 L34 146.0 L-34 146.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 66.0 L34 106.0 L-34 106.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 26.0 L34 66.0 L-34 66.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/><path d="M0 -14.0 L34 26.0 L-34 26.0Z" fill="#2f7a3f" stroke="#2a2118" stroke-width="2"/></g><g transform="translate(2880 0)"><rect x="-50" y="380" width="120" height="180" fill="#ffd93b" stroke="#2a2118" stroke-width="3"/><path d="M-60 384 L10 320 L80 384Z" fill="#d63a3a" stroke="#2a2118" stroke-width="3"/><g transform="translate(10 556) rotate(0) scale(0.4 0.4)"><path d="M-14 -40 L-16.4 -8" stroke="#2a2118" stroke-width="4.5" stroke-linecap="round"/><path d="M-28.4 0 q0 -12 12 -12 q14 0 14 12 z" fill="#e0662b" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/><path d="M14 -40 L16.4 -8" stroke="#2a2118" stroke-width="4.5" stroke-linecap="round"/><path d="M10.399999999999999 0 q0 -12 12 -12 q14 0 14 12 z" fill="#e0662b" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/><path d="M-46 -118 Q-74 -140 -70 -170" stroke="#2a2118" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="-70" cy="-174" r="8" fill="#fff" stroke="#2a2118" stroke-width="2.8"/><path d="M32 -118 Q62 -140 60 -170" stroke="#2a2118" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="60" cy="-174" r="8" fill="#fff" stroke="#2a2118" stroke-width="2.8"/><path d="M18 -232 C-70 -205 -82 -60 -4 -34 C30 -24 46 -48 38 -70 C24 -110 22 -170 34 -226 Z" fill="#ffd93b" stroke="#2a2118" stroke-width="3.6" stroke-linejoin="round"/><path d="M30 -214 C18 -160 18 -108 32 -66 C30 -48 20 -40 4 -40 C26 -60 10 -140 30 -214Z" fill="#e8b724" opacity=".8"/><path d="M-40 -170 C-52 -130 -50 -90 -30 -64" stroke="#fff2a0" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/><path d="M20 -230 L24 -252 L36 -252 L34 -228 Z" fill="#6b4a1e" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-2" cy="-36" rx="7" ry="5" fill="#6b4a1e"/><circle cx="-46" cy="-92" r="3" fill="#6b4a1e" opacity=".55"/><circle cx="-38" cy="-80" r="2" fill="#6b4a1e" opacity=".55"/><path d="M-42 -150 Q-30 -164 -18 -150" fill="none" stroke="#2a2118" stroke-width="3.2" stroke-linecap="round"/><path d="M-12 -152 Q0 -166 12 -152" fill="none" stroke="#2a2118" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="-42" cy="-126" rx="6" ry="3.5999999999999996" fill="#f08a7a" opacity=".55"/><ellipse cx="14" cy="-128" rx="6" ry="3.5999999999999996" fill="#f08a7a" opacity=".55"/><path d="M-28 -128 Q-15 -111.1 -2 -128Z" fill="#7a2a22" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/><path d="M-22.8 -119.94 Q-15 -125.4 -7.2 -119.94" fill="#ef8a8a"/></g></g></g><g id="fugl"><g transform="translate(0 0) rotate(0) scale(1 1)"><path d="M-8 -2 l-4 8 M-8 -2 l2 8 M8 -2 l-2 8 M8 -2 l4 8" stroke="#e08a1e" stroke-width="3" stroke-linecap="round"/><path d="M26 -30 L50 -38 L46 -22 Z" fill="#f0b81c" stroke="#2a2118" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="0" cy="-28" rx="30" ry="27" fill="#ffe14a" stroke="#2a2118" stroke-width="3"/><circle cx="-6" cy="-62" r="22" fill="#ffe14a" stroke="#2a2118" stroke-width="3"/><path d="M-12 -82 q4 -12 10 -2 q4 -10 8 0" fill="#ffe14a" stroke="#2a2118" stroke-width="2.4"/><path d="M4 -34 Q20 -44 24 -24 Q14 -16 4 -24Z" fill="#f0b81c" stroke="#2a2118" stroke-width="2.4"/><path d="M-28 -64 L-42 -58 L-28 -54Z" fill="#ff9f1c" stroke="#2a2118" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="-14" cy="-66" rx="5.1" ry="6" fill="#fff" stroke="#2a2118" stroke-width="2.6"/><circle cx="-14.84" cy="-66.0" r="2.7" fill="#2a2118"/><circle cx="-15.785" cy="-67.08" r="0.945" fill="#fff"/><ellipse cx="-20" cy="-52" rx="6" ry="3.5999999999999996" fill="#f08a7a" opacity=".55"/></g></g><g id="fugls" style="display:none"><g transform="translate(0 0) rotate(0) scale(1 1)"><path d="M-8 -2 l-4 8 M-8 -2 l2 8 M8 -2 l-2 8 M8 -2 l4 8" stroke="#e08a1e" stroke-width="3" stroke-linecap="round"/><path d="M26 -30 L50 -38 L46 -22 Z" fill="#f0b81c" stroke="#2a2118" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="0" cy="-28" rx="30" ry="27" fill="#ffe14a" stroke="#2a2118" stroke-width="3"/><circle cx="-6" cy="-62" r="22" fill="#ffe14a" stroke="#2a2118" stroke-width="3"/><path d="M-12 -82 q4 -12 10 -2 q4 -10 8 0" fill="#ffe14a" stroke="#2a2118" stroke-width="2.4"/><path d="M4 -34 Q20 -44 24 -24 Q14 -16 4 -24Z" fill="#f0b81c" stroke="#2a2118" stroke-width="2.4"/><path d="M-30 -66 L-44 -62 L-30 -58Z" fill="#ff9f1c" stroke="#2a2118" stroke-width="2.4" stroke-linejoin="round"/><path d="M-30 -56 L-42 -50 L-30 -52Z" fill="#ff9f1c" stroke="#2a2118" stroke-width="2.4"/><text x="-62" y="-80" font-size="22" fill="#2a2118" font-family="Patrick Hand">♪</text><text x="-48" y="-96" font-size="18" fill="#2a2118" font-family="Patrick Hand">♫</text><path d="M-20 -64 Q-14 -72 -8 -64" fill="none" stroke="#2a2118" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="-20" cy="-52" rx="6" ry="3.5999999999999996" fill="#f08a7a" opacity=".55"/></g></g><g id="teller"><rect x="8" y="8" width="150" height="34" rx="12" fill="rgba(255,253,246,.92)" stroke="#2a2118" stroke-width="2"/><text id="teller-t" x="83" y="32" text-anchor="middle" font-family="Patrick Hand" font-size="20" fill="#2a2118">Åpninger: 0/10</text></g><g id="snakk" style="display:none"></g></svg>
+<button class="knapp" id="start">Åpne luke 18</button>
+<button class="knapp" id="igjen">↻ Igjen</button></div>
+<div class="tekst">Kanarifuglen skal fly hjem til bananen gjennom granskogen – men trærne står tett!<br><br><b>Trykk hvor som helst på bildet</b> for å flakse oppover. Slipper du, synker fuglen. Fly gjennom ti trange åpninger, så er du fremme og får dagens <b>hemmelige kodebokstav</b>. Treffer du et tre, er det bare å prøve den åpningen igjen.<br><br>Tips: I den andre kalenderen skal ballen over en mur i dag. Spør om den gikk over eller under tverrliggeren!</div>
+<div class="kode skjult" id="kode" data-dag="18"><span>Hemmelig kodebokstav<br>nr. 35 av 48:</span><b>G</b></div><button class="knapp gimeg" id="gimeg" style="display:none">🔑 Gi meg bokstaven likevel</button>
+<div class="visdom mor"><svg class="mor-ava" viewBox="-128 -266 256 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mamma"><path d="M-120 0 C-120 -70 -90 -100 -50 -110 L50 -110 C90 -100 120 -70 120 0Z" fill="#f2ead8" stroke="#2a2118" stroke-width="3.4"/><path d="M-70 -96 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 20" stroke="#d8ccb2" stroke-width="5" fill="none"/><path d="M-40 -96 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 20" stroke="#d8ccb2" stroke-width="5" fill="none"/><path d="M40 -96 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 20" stroke="#d8ccb2" stroke-width="5" fill="none"/><path d="M70 -96 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 20" stroke="#d8ccb2" stroke-width="5" fill="none"/><path d="M-34 -112 Q0 -88 34 -112 L30 -100 Q0 -78 -30 -100Z" fill="#e3d8c0" stroke="#2a2118" stroke-width="2.4"/><path d="M-82 -40 C-118 -120 -100 -250 0 -258 C100 -250 118 -120 82 -40 C60 -60 56 -100 54 -130 L-54 -130 C-56 -100 -60 -60 -82 -40Z" fill="#7a4e2d" stroke="#2a2118" stroke-width="3.4" stroke-linejoin="round"/><rect x="-14" y="-132" width="28" height="26" fill="#f3d2b8" stroke="#2a2118" stroke-width="2.6"/><ellipse cx="0" cy="-176" rx="46" ry="56" fill="#f3d2b8" stroke="#2a2118" stroke-width="3.2"/><path d="M-50 -170 C-54 -226 -10 -244 22 -230 C46 -220 54 -196 50 -168 C40 -196 18 -210 -8 -206 C-30 -202 -44 -190 -50 -170Z" fill="#7a4e2d" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/><path d="M-52 -190 C-76 -150 -66 -110 -84 -60" stroke="#9a6a40" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M52 -190 C76 -150 66 -110 84 -60" stroke="#9a6a40" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-26 -176 Q-18 -186 -10 -176" fill="none" stroke="#2a2118" stroke-width="3.2" stroke-linecap="round"/><path d="M10 -176 Q18 -186 26 -176" fill="none" stroke="#2a2118" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="-28" cy="-158" rx="7" ry="4.2" fill="#f08a7a" opacity=".55"/><ellipse cx="28" cy="-158" rx="7" ry="4.2" fill="#f08a7a" opacity=".55"/><path d="M-12 -154 Q0 -143.2 12 -154" fill="none" stroke="#2a2118" stroke-width="3.2" stroke-linecap="round"/><path d="M-2 -170 q4 6 0 8" stroke="#c9a088" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><div class="boble">Du trenger ikke flakse hele tiden. Noen ganger er det lurt å bare la det gli litt.</div></div>
+<a class="tilbake" href="../">← Til kalenderen</a>
+</div>
+<script>/* Adventskalender runtime (copied from TMAdvKal26): sound (WebAudio, synthesised, only after a tap), tweens, timeline, petting.
+   No external files. Exposes window.NK. */
+(function () {
+  "use strict";
+  var NK = {};
+  var store = { get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} } };
+  NK.muted = store.get("nk-muted") === "1";
+  var ctx = null;
+  NK.audio = function () {
+    if (NK.muted) return null;
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch (e) { return null; }
+    }
+    if (ctx.state === "suspended" && ctx.resume) { try { ctx.resume(); } catch (e) {} }
+    return ctx;
+  };
+  NK.setMuted = function (m) { NK.muted = !!m; store.set("nk-muted", m ? "1" : "0"); };
+  function noiseBuffer(c, dur) {
+    var n = Math.max(1, Math.floor(c.sampleRate * dur)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function env(c, g, t, a, peak, rel) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + rel); }
+  NK.sfx = {
+    rustle: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime;
+      for (var k = 0; k < 7; k++) { var s = c.createBufferSource(); s.buffer = noiseBuffer(c, 0.09); var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2500 + Math.random() * 3000; f.Q.value = 0.8;
+        var g = c.createGain(); env(c, g, t + k * 0.075, 0.01, 0.35, 0.07); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t + k * 0.075); } },
+    creak: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(180, t); o.frequency.linearRampToValueAtTime(120, t + 0.35);
+      var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 900; env(c, g, t, 0.03, 0.08, 0.35); o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.45); },
+    patter: function (n) { var c = NK.audio(); if (!c) return; var t = c.currentTime; n = n || 10;
+      for (var k = 0; k < n; k++) { var o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.value = 300 + (k % 2) * 60;
+        env(c, g, t + k * 0.09, 0.005, 0.12, 0.05); o.connect(g); g.connect(c.destination); o.start(t + k * 0.09); o.stop(t + k * 0.09 + 0.08); } },
+    mrrp: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = "triangle"; o.frequency.setValueAtTime(420, t); o.frequency.linearRampToValueAtTime(700, t + 0.12); o.frequency.linearRampToValueAtTime(560, t + 0.25);
+      env(c, g, t, 0.02, 0.25, 0.25); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.3); },
+    crunch: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime;
+      for (var k = 0; k < 4; k++) { var s = c.createBufferSource(); s.buffer = noiseBuffer(c, 0.05); var f = c.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 1200;
+        var g = c.createGain(); env(c, g, t + k * 0.14, 0.004, 0.4, 0.04); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t + k * 0.14); } },
+    purr: function (dur) { var c = NK.audio(); if (!c) return; dur = dur || 1.6; var t = c.currentTime, s = c.createBufferSource(); s.buffer = noiseBuffer(c, dur);
+      var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 220; var g = c.createGain(); g.gain.value = 0;
+      var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 26; lg.gain.value = 0.5; lfo.connect(lg); lg.connect(g.gain);
+      var m = c.createGain(); env(c, m, t, 0.2, 0.9, dur - 0.2); s.connect(f); f.connect(g); g.connect(m); m.connect(c.destination); s.start(t); lfo.start(t); lfo.stop(t + dur); },
+    beep: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime;
+      var rum = c.createBufferSource(); rum.buffer = noiseBuffer(c, 2.6); var rf = c.createBiquadFilter(); rf.type = "lowpass"; rf.frequency.value = 120;
+      var rg = c.createGain(); env(c, rg, t, 0.3, 0.9, 2.2); rum.connect(rf); rf.connect(rg); rg.connect(c.destination); rum.start(t);
+      for (var k = 0; k < 4; k++) { var o = c.createOscillator(), g = c.createGain(); o.type = "square"; o.frequency.value = 1050;
+        env(c, g, t + 0.2 + k * 0.6, 0.01, 0.12, 0.28); o.connect(g); g.connect(c.destination); o.start(t + 0.2 + k * 0.6); o.stop(t + 0.55 + k * 0.6); } },
+    bins: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime;
+      [0, 0.35, 0.5, 0.95, 1.3].forEach(function (d, k) { var s = c.createBufferSource(); s.buffer = noiseBuffer(c, 0.25);
+        var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 300 + k * 140; f.Q.value = 4; var g = c.createGain(); env(c, g, t + d, 0.005, 0.6, 0.2);
+        s.connect(f); f.connect(g); g.connect(c.destination); s.start(t + d);
+        var o = c.createOscillator(), og = c.createGain(); o.type = "triangle"; o.frequency.value = 180 + k * 40; env(c, og, t + d, 0.005, 0.15, 0.18);
+        o.connect(og); og.connect(c.destination); o.start(t + d); o.stop(t + d + 0.25); }); },
+    angry: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(320, t); o.frequency.linearRampToValueAtTime(240, t + 0.35);
+      var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 1400; env(c, g, t, 0.02, 0.18, 0.35); o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.42); },
+    ding: function (ok) { var c = NK.audio(); if (!c) return; var t = c.currentTime; (ok ? [660, 880] : [330, 247]).forEach(function (fq, k) {
+      var o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = fq; env(c, g, t + k * 0.12, 0.01, 0.2, 0.25); o.connect(g); g.connect(c.destination); o.start(t + k * 0.12); o.stop(t + k * 0.12 + 0.3); }); },
+    rumble: function (dur) { var c = NK.audio(); if (!c) return; dur = dur || 3; var t = c.currentTime, s = c.createBufferSource(); s.buffer = noiseBuffer(c, dur);
+      var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(90, t); f.frequency.linearRampToValueAtTime(420, t + dur * 0.6);
+      var g = c.createGain(); env(c, g, t, 0.4, 0.9, dur - 0.4); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); },
+    tick: function (hi) { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = "sine"; o.frequency.value = hi ? 1320 : 880; env(c, g, t, 0.005, 0.18, 0.15); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.2); },
+    skid: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, s = c.createBufferSource(); s.buffer = noiseBuffer(c, 0.4);
+      var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.setValueAtTime(3000, t); f.frequency.linearRampToValueAtTime(1200, t + 0.35); f.Q.value = 3;
+      var g = c.createGain(); env(c, g, t, 0.01, 0.3, 0.35); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); }
+  };
+  /* tweens: time based (Low Power Mode safe) */
+  NK.ease = { lin: function (x) { return x; }, out: function (x) { return 1 - Math.pow(1 - x, 3); },
+              inout: function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; },
+              back: function (x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); } };
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+  var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  NK.tween = function (ms, fn, ease, done) {
+    var t0 = now(); ease = ease || NK.ease.inout;
+    (function step() { var x = Math.min(1, (now() - t0) / ms); fn(ease(x), x); if (x < 1) raf(step); else if (done) done(); })();
+  };
+  NK.wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  NK.tw = function (ms, fn, ease) { return new Promise(function (r) { NK.tween(ms, fn, ease, r); }); };
+  NK.$ = function (id) { return document.getElementById(id); };
+  NK.show = function (id, on) { var e = NK.$(id); if (e) e.style.display = on ? "" : "none"; };
+  NK.place = function (id, x, y, s, rot, flip) { var e = NK.$(id); if (!e) return;
+    e.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + (rot || 0).toFixed(2) + ") scale(" + ((flip ? -1 : 1) * s).toFixed(3) + " " + s.toFixed(3) + ")"); };
+  /* games: no page scrolling while playing, also when swiping outside the picture (owner 29 Nov) */
+  NK._noScroll = function (ev) { if (ev.cancelable) ev.preventDefault(); };
+  NK.lockScroll = function (on) { var de = document.documentElement, b = document.body;
+    if (de && de.style) { de.style.overflow = on ? "hidden" : ""; de.style.overscrollBehavior = on ? "none" : ""; }
+    if (b && b.style) { b.style.overflow = on ? "hidden" : ""; b.style.touchAction = on ? "none" : ""; }
+    if (!document.addEventListener) return;
+    if (on && !NK._locked) { document.addEventListener("touchmove", NK._noScroll, { passive: false }); NK._locked = true;
+      var sc = NK.$("scene"); if (sc && sc.scrollIntoView) try { sc.scrollIntoView({ block: "center" }); } catch (e) {} }
+    else if (!on && NK._locked) { document.removeEventListener("touchmove", NK._noScroll, { passive: false }); NK._locked = false; } };
+  NK.reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  /* mute button */
+  NK.initMute = function () { var b = NK.$("lyd"); if (!b) return;
+    function draw() { b.textContent = NK.muted ? "🔇" : "🔊"; b.setAttribute("aria-label", NK.muted ? "Slå på lyd" : "Slå av lyd"); }
+    draw(); b.addEventListener("click", function () { NK.setMuted(!NK.muted); draw(); if (!NK.muted) NK.sfx.mrrp(); }); };
+
+  /* OsAsAdvKal26 extra sounds */
+  NK.sfx.pop = function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(300, t); o.frequency.exponentialRampToValueAtTime(900, t + 0.08); env(c, g, t, 0.005, 0.3, 0.1); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.15); };
+  NK.sfx.boing = function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(520, t + 0.18); o.frequency.exponentialRampToValueAtTime(240, t + 0.45);
+    env(c, g, t, 0.01, 0.3, 0.45); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.5); };
+  NK.sfx.baa = function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(330, t); o.frequency.linearRampToValueAtTime(300, t + 0.6);
+    var l = c.createOscillator(), lg = c.createGain(); l.frequency.value = 18; lg.gain.value = 25; l.connect(lg); lg.connect(o.frequency);
+    f.type = "bandpass"; f.frequency.value = 1100; f.Q.value = 2; env(c, g, t, 0.05, 0.25, 0.55); o.connect(f); f.connect(g); g.connect(c.destination);
+    o.start(t); l.start(t); o.stop(t + 0.7); l.stop(t + 0.7); };
+  NK.sfx.ring = function () { var c = NK.audio(); if (!c) return; var t = c.currentTime;
+    for (var k = 0; k < 10; k++) { var o = c.createOscillator(), g = c.createGain(); o.type = "square"; o.frequency.value = k % 2 ? 1400 : 1700;
+      env(c, g, t + k * 0.07, 0.003, 0.06, 0.05); o.connect(g); g.connect(c.destination); o.start(t + k * 0.07); o.stop(t + k * 0.07 + 0.07); } };
+  NK.sfx.whistle = function (n) { var c = NK.audio(); if (!c) return; var t = c.currentTime; n = n || 1;
+    for (var k = 0; k < n; k++) { var o = c.createOscillator(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+      o.type = "sine"; o.frequency.value = 2600; l.frequency.value = 40; lg.gain.value = 120; l.connect(lg); lg.connect(o.frequency);
+      var d = k * 0.45, len = (k === n - 1) ? 0.7 : 0.25; env(c, g, t + d, 0.01, 0.2, len); o.connect(g); g.connect(c.destination);
+      o.start(t + d); l.start(t + d); o.stop(t + d + len + 0.05); l.stop(t + d + len + 0.05); } };
+  NK.sfx.kick = function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(50, t + 0.12); env(c, g, t, 0.002, 0.8, 0.14); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.2); };
+  NK.sfx.crowd = function (dur) { var c = NK.audio(); if (!c) return; dur = dur || 2.2; var t = c.currentTime, s = c.createBufferSource(); s.buffer = noiseBuffer(c, dur);
+    var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 900; f.Q.value = 0.6; var g = c.createGain(); env(c, g, t, 0.25, 0.5, dur - 0.25);
+    s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); };
+  NK.sfx.post = function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = "triangle"; o.frequency.value = 520; env(c, g, t, 0.002, 0.5, 0.35); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.4); };
+  /* one clear musical note (memory/singing games); f in Hz */
+  NK.sfx.note = function (f, dur) { var c = NK.audio(); if (!c) return; dur = dur || 0.4; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = "triangle"; o.frequency.value = f; env(c, g, t, 0.01, 0.45, dur); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05); };
+  /* speech bubble with manual line breaks ("|"); el = <g> holding <rect> and <text> */
+  NK.say = function (id, x, y, text, w) { var gEl = NK.$(id); if (!gEl) return; var ns = "http://www.w3.org/2000/svg";
+    var lines = String(text).split("|"); w = w || 220; var h = 16 + lines.length * 24;
+    var bx = Math.max(6, Math.min(394 - w, x - w / 2)), by = y - h - 14;
+    var tail = "M" + (x - 10) + " " + (by + h - 2) + " L" + x + " " + (y - 2) + " L" + (x + 12) + " " + (by + h - 2) + "Z";
+    var o = '<rect x="' + bx + '" y="' + by + '" width="' + w + '" height="' + h + '" rx="16" fill="#fffdf6" stroke="#2a2118" stroke-width="2.6"/>' +
+            '<path d="' + tail + '" fill="#fffdf6" stroke="#2a2118" stroke-width="2.6" stroke-linejoin="round"/>' +
+            '<rect x="' + (x - 9) + '" y="' + (by + h - 5) + '" width="20" height="6" fill="#fffdf6"/>';
+    for (var i = 0; i < lines.length; i++) o += '<text x="' + (bx + w / 2) + '" y="' + (by + 30 + i * 24) + '" text-anchor="middle" font-family="Patrick Hand" font-size="20" fill="#2a2118">' +
+      lines[i].replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</text>';
+    o += '<text x="' + (bx + w - 14) + '" y="' + (by + h - 8) + '" text-anchor="middle" font-size="13" fill="#b9a98c">▸</text>';
+    gEl.innerHTML = o; gEl.style.display = ""; gEl.style.cursor = "pointer";
+    var old = NK._said[id]; if (old) old.waiters.forEach(function (f) { f(); });
+    NK._said[id] = { t: Date.now(), d: NK.readMs(text), waiters: [] };
+    if (!gEl._nkTap && gEl.addEventListener) {            /* tap the bubble -> skip to the next (owner 29 Nov) */
+      gEl._nkTap = true;
+      gEl.addEventListener("click", function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); var s = NK._said[id]; if (s) { s.d = 0; var w = s.waiters; s.waiters = []; w.forEach(function (f) { f(); }); } });
+    } };
+  /* how long a bubble must stay up so a 12-year-old can read it comfortably (owner: never too quick) */
+  NK._said = {};
+  NK.readMs = function (text) { var n = String(text).replace(/\|/g, " ").length; return Math.max(2200, 900 + 66 * n); };
+  /* wait until the current bubble on id has been visible long enough (+extra ms) */
+  NK.read = function (id, extra) {
+    var s = NK._said[id], left = s ? s.t + s.d - Date.now() : 0, ms = Math.max(0, left + (extra || 0));
+    return new Promise(function (res) { var done = false; function fin() { if (!done) { done = true; res(); } } setTimeout(fin, ms); if (s) s.waiters.push(fin); });
+  };
+  /* tap anywhere in the picture (instead of a big action button). Buttons, inputs, .trykk targets and bubbles are ignored. */
+  NK.onTap = function (fn) { var sc = NK.$("scene"); if (!sc || !sc.addEventListener) return;
+    sc.addEventListener("click", function (ev) { var t = ev && ev.target; if (t && t.closest && t.closest("button,input,.trykk,#snakk")) return; fn(ev); }); };
+  NK.hush = function (id) { var gEl = NK.$(id); if (gEl) { gEl.innerHTML = ""; gEl.style.display = "none"; } };
+  /* secret code letter: once found, the door remembers it on this device (index shows ✓).
+     NK.kode() reveals + remembers; NK.kodeReset() on replay hides it only if never found; NK.miss() counts failed
+     tries and after 3 offers the "give me the letter anyway" button (owner-approved 2026-11-28). */
+  var misses = 0;
+  function kodeEl() { return NK.$("kode"); }
+  function kodeKey() { var k = kodeEl(); return k ? "nk-kode-" + k.getAttribute("data-dag") : null; }
+  NK.kodeFound = function () { var key = kodeKey(); return !!(key && store.get(key)); };
+  NK.kode = function () { var k = kodeEl(); if (!k) return; k.classList.remove("skjult"); k.classList.add("vis");
+    store.set(kodeKey(), "1"); var b = NK.$("gimeg"); if (b) b.style.display = "none";
+    NK.igjenWhenQuiet(); };
+  /* replay button only once the scene is done (owner 28 Nov): kode() usually comes mid-finale, so wait until no
+     speech bubble has been unread for 2.5 s (layout sweep 29 Nov: it covered details while the last jokes ran) */
+  var quietTimer = null;
+  NK.igjenWhenQuiet = function () { if (quietTimer) return; var t0 = Date.now();
+    var tick = function () { var now = Date.now(), busy = now < t0 + 2500;   /* covers a short tween before the next bubble */
+      for (var id in NK._said) { var s = NK._said[id], g = NK.$(id);
+        if (g && g.style.display !== "none" && now < s.t + s.d + 2500) busy = true; }
+      if (busy) { quietTimer = setTimeout(tick, 400); return; }
+      quietTimer = null; var ig = NK.$("igjen"); if (ig) ig.style.display = "block"; };
+    quietTimer = setTimeout(tick, 400); };
+  NK.igjenCancel = function () { if (quietTimer) { clearTimeout(quietTimer); quietTimer = null; } var ig = NK.$("igjen"); if (ig) ig.style.display = "none"; };
+  NK.kodeReset = function () { misses = 0; if (quietTimer) { clearTimeout(quietTimer); quietTimer = null; } var b = NK.$("gimeg"); if (b) b.style.display = "none";
+    var k = kodeEl(); if (k && !NK.kodeFound()) { k.classList.remove("vis"); k.classList.add("skjult"); } };
+  NK.miss = function () { misses++; var b = NK.$("gimeg"); if (b && misses >= 3 && !NK.kodeFound()) b.style.display = "block"; };
+  window.addEventListener("DOMContentLoaded", function () {
+    var k = kodeEl(); if (k && NK.kodeFound()) { k.classList.remove("skjult"); k.classList.add("vis"); }
+    var b = NK.$("gimeg"); if (b) b.addEventListener("click", function () { NK.audio(); if (NK.sfx.ring) NK.sfx.ring(); NK.kode(); });
+  });
+  window.NK = NK;
+})();
+</script>
+<script>
+(function () {
+  var NK = window.NK, busy = false, on = false, y = 300, vy = 0, sx = 0, passed = 0, last = 0, run = 0;
+  var GAPS = [300, 230, 340, 210, 330, 260, 190, 320, 240, 300], GAPH = 148, JOKE = "Hvorfor flyr kanarifugler|sørover om vinteren? Det|er for langt å gå!", X = 110, SPEED = .105, G = .001, FLAP = -.33, N = GAPS.length;
+  var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  function count() { var t = NK.$("teller-t"); if (t) t.textContent = "Åpninger: " + passed + "/" + N; }
+  function btn(v) { }
+  function draw() { NK.place("skog", -sx, 0, 1, 0); ["fugl", "fugls"].forEach(function (k) { NK.place(k, X, y + 30, .55, Math.max(-25, Math.min(25, vy * 60))); }); }
+  function checkpoint() { sx = passed * 230 + (passed ? 500 - 230 - 120 : 0); y = passed ? GAPS[passed - 1] : 300; vy = 0; }
+  function reset() { passed = 0; on = false; sx = 0; y = 300; vy = 0; count(); draw(); btn(false); NK.show("fugl", true); NK.show("fugls", false); NK.hush("snakk"); NK.kodeReset(); }
+  function loop(my) {
+    if (!on || my !== run) return;
+    var t = now(), dt = Math.min(40, t - last); last = t;
+    vy += G * dt; y += vy * dt; sx += SPEED * dt;
+    if (y < 20) { y = 20; vy = 0; }
+    draw();
+    var i = passed, tx = 500 + i * 230 - sx;                     // next tree column x on screen
+    if (i < N && Math.abs(tx - X) < 40) {
+      if (Math.abs(y - GAPS[i]) > GAPH / 2 - 22) { on = false; return crash(); }
+    }
+    if (i < N && tx < X - 40) { passed++; count(); NK.sfx.ding(true); }
+    if (y > 545) { on = false; return crash(); }
+    if (passed >= N && 500 + N * 230 + 80 - sx < 250) { on = false; return finish(); }
+    (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(function () { loop(my); });
+  }
+  async function crash() {
+    busy = true; btn(false); NK.miss(); NK.sfx.boing();
+    NK.say("snakk", X + 40, Math.max(y - 20, 150), "Pip! Au, en grein.|Vi prøver igjen!", 190);
+    await NK.read("snakk"); NK.hush("snakk");
+    checkpoint(); draw(); busy = false; btn(true); await NK.wait(500); start();
+  }
+  function start() { last = now(); on = true; run++; loop(run); }
+  function flap() { if (!on) return; vy = FLAP; NK.sfx.note(1318.5, .08); NK.show("fugl", false); NK.show("fugls", true); setTimeout(function () { NK.show("fugls", false); NK.show("fugl", true); }, 160); }
+  async function finish() {
+    busy = true; btn(false); NK.sfx.ring(); NK.kode();
+    NK.say("snakk", X + 40, Math.max(y - 20, 150), "Fremme! Kodebokstaven|ligger under bildet.", 210);
+    await NK.read("snakk", 300);
+    NK.say("snakk", X + 40, Math.max(y - 20, 150), JOKE, 230);
+    busy = false;
+  }
+  async function play() {
+    if (busy) return; busy = true; reset();
+    var b = NK.$("start"); if (b) b.style.display = "none";
+    var ig = NK.$("igjen"); if (ig) ig.style.display = "none";
+    NK.audio();
+    NK.say("snakk", X + 40, 260, "Pip! Trykk på bildet for å|flakse – ikke for mye!", 220);
+    await NK.read("snakk"); NK.hush("snakk");
+    var t = document.querySelectorAll(".tekst,.visdom"); for (var i = 0; i < t.length; i++) t[i].classList.add("vis");
+    btn(true); busy = false; start();
+  }
+  window.addEventListener("DOMContentLoaded", function () {
+    NK.initMute(); reset();
+    var b = NK.$("start"); if (b) b.addEventListener("click", play);
+    var ig = NK.$("igjen"); if (ig) ig.addEventListener("click", function () { on = false; busy = false; play(); });
+    NK.onTap(flap);
+  });
+})();
+</script>
+</body></html>
